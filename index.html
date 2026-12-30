@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Max von Hulewicz</title>
+<meta name="description" content="Max von Hulewicz builds regulated payment rails between banks, crypto and AI, and is accountable for them.">
+<link rel="canonical" href="https://vonhulewicz.com/">
+<meta property="og:title" content="Max von Hulewicz"><meta property="og:description" content="AI will move the money. Someone still has to answer for it."><meta property="og:url" content="https://vonhulewicz.com/"><meta property="og:type" content="website"><meta property="og:image" content="https://vonhulewicz.com/portrait.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 11h32M0 16h32M0 21h32' stroke='%23121316' stroke-width='1.6'/%3E%3Cpath d='M16 3v26' stroke='%232136a8' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=STIX+Two+Text:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--ink:#121316;--soft:#565a63;--line:#c9cbd0;--pen:#2136a8;--g:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Hanken Grotesk","Helvetica Neue",Arial,"PingFang SC",sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0;padding:0}
+h1,h2,h3,.say,.mail,.case b{font-family:"STIX Two Text","Times New Roman","Songti SC",serif;font-weight:400}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px var(--g)}
+.bar strong{font-weight:600;white-space:nowrap}.bar nav{display:flex;gap:24px}.bar a{padding:10px 0;text-decoration:none}.bar a:hover{text-decoration:underline}
+h1{font-size:clamp(37px,5.7vw,84px);line-height:1.02;letter-spacing:-.032em;padding:clamp(20px,3.4vw,44px) var(--g) 0;text-wrap:balance}
+h1 span{display:block}h1 span+span{color:var(--pen)}
+canvas{display:block;width:100%;height:clamp(210px,34vh,340px);margin-top:12px}
+.desk{display:grid;grid-template-columns:60% minmax(0,1fr)}
+.sub{padding:22px 48px 0 var(--g)}.sub p:first-child{font-size:20px;line-height:1.45;max-width:34em}
+.tally{margin-top:18px;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.case{border-left:3px solid var(--pen);margin-left:-1.5px;padding:4px var(--g) 8px 24px;min-height:196px}
+.case small{font-size:14px;color:var(--pen);font-weight:500}.case b{display:block;font-size:27px;line-height:1.15;letter-spacing:-.015em;margin:4px 0 6px}
+.case p{color:var(--soft);font-size:16px;line-height:1.45;max-width:34em}
+.btn{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font:500 16px/1 "Hanken Grotesk",Arial,sans-serif;min-height:44px;padding:0 20px;border:1.5px solid var(--pen);border-radius:3px;background:#fff;color:var(--pen);cursor:pointer}
+button:hover,button.on{background:var(--pen);color:#fff}[hidden]{display:none!important}
+section{padding:clamp(72px,10vw,150px) var(--g) 0}
+.me{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:end}
+.me img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:48% 0}
+.say{font-size:clamp(25px,2.9vw,42px);line-height:1.2;letter-spacing:-.018em}
+.me p+p{margin-top:22px;max-width:36em}.me .say+p{color:var(--soft)}
+h2{font-size:clamp(31px,4vw,58px);line-height:1.05;letter-spacing:-.028em;max-width:19em;text-wrap:balance;margin-bottom:clamp(28px,3.6vw,52px)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(20px,2.6vw,44px)}
+h3{font-size:25px;line-height:1.15;letter-spacing:-.012em;margin-bottom:12px;text-wrap:balance}.four p{color:var(--soft);font-size:16px}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:18px 28px 18px 0;vertical-align:baseline;border-top:1px solid var(--line);font-weight:400}
+thead th{border:0;padding-block:0 12px;font-weight:600}thead th:last-child,td:last-child{color:var(--pen)}
+tbody th{width:26%;font:400 25px/1.15 "STIX Two Text","Times New Roman",serif;letter-spacing:-.012em}td{width:37%}td:last-child{font-weight:500;padding-right:0}
+.ask{background:var(--pen);color:#fff;margin-top:clamp(72px,10vw,150px);padding-block:clamp(60px,8vw,120px)}
+.ask ul{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:44px clamp(24px,3vw,52px)}
+.ask li{grid-column:span 2}.ask li:nth-child(-n+2){grid-column:span 3}
+.ask h3{font-size:clamp(25px,2.3vw,33px)}.ask li:nth-child(-n+2) h3{font-size:clamp(28px,3.2vw,46px)}.ask li p{color:#d9def8;max-width:32em}
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px clamp(28px,6vw,96px)}.end h2{font-size:clamp(28px,2.8vw,40px);margin-bottom:24px}
+dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px 20px}dt{color:var(--soft)}dd strong{font-weight:600}
+.end p{max-width:30em}.mail{display:inline-block;font-size:clamp(26px,3.3vw,48px);letter-spacing:-.025em;line-height:1.2;color:var(--pen);margin:22px 0 14px}.lk{padding:10px 0;display:inline-block}
+footer{padding:clamp(56px,7vw,100px) var(--g) 28px;font-size:14px;color:var(--soft)}
+@media(max-width:1000px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.ask li,.ask li:nth-child(-n+2){grid-column:span 3}.ask li:last-child{grid-column:span 6}}
+@media(max-width:760px){.desk,.me,.end{grid-template-columns:minmax(0,1fr)}.case{order:-1;margin:0 var(--g);padding:2px 0 4px 18px;min-height:206px}.sub{padding:28px var(--g) 0}.me img{aspect-ratio:1}
+.ask li:nth-child(n){grid-column:span 6}thead{display:none}tr{display:block;border-top:1px solid var(--line);padding:18px 0}tbody th,td{display:block;width:auto;border:0;padding:0 0 8px}td::before{content:attr(data-l) ": ";font-weight:600}}
+@media(max-width:480px){.bar{gap:12px;font-size:16px}.bar nav{gap:15px}.four{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="bar"><strong>Max von Hulewicz</strong><nav aria-label="Main"><a href="#ai">AI</a><a href="#record">Record</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<h1><span>AI will move the money.</span><span>Someone still has to answer for it.</span></h1>
+<canvas id="rails" role="img" aria-label="Payments from cards, bank transfers, stablecoins and AI agents run along rails, narrow through one checkpoint marked a named person, and spread out again"></canvas>
+<div class="desk">
+<div class="sub"><p>I build regulated payment rails between banks, crypto and the software that will use them. Banks and regulators hold me to account for how they run.</p><p class="tally"><span id="n">0</span> cleared by the model, <span id="d">0</span> decided by you. A sketch, with invented payments.</p></div>
+<div class="case"><small id="k">Held for a person</small><b id="t">€48,200 to a new supplier</b><p id="w" aria-live="polite">First payment to this account, sent at 03:12. The model suggests refusing it.</p>
+<div class="btn"><button id="yes">Release</button><button id="no">Refuse</button><button id="next" hidden>Next payment</button></div></div>
+</div>
+<section class="me"><img src="portrait.webp" alt="Portrait of Max von Hulewicz" width="800" height="800"><div>
+<p class="say">When every company has the same models, the scarce things are human: a bank willing to take crypto risk, a card scheme that picks up the phone, a director a regulator trusts.</p>
+<p>I am a Managing Director of Transak’s MiCA-licensed company in Austria, a board member of its Swiss company, and Vice President for partnerships and expansion across Asia-Pacific and Europe.</p>
+<p>The psychologist Alfred Adler held that all problems are, in the end, problems between people. In payments, I have found that to be true.</p></div></section>
+<section><h2>What I am trusted with</h2><div class="four">
+<div><h3>Being the name on the record</h3><p>I was assessed as fit and proper to manage a licensed company, and I signed off its European launch. When a supervisor has a question, it comes to a person.</p></div>
+<div><h3>Relationships with gatekeepers</h3><p>Card schemes, acquirers, banks and regulators decide who may move money. I deal with them directly, and what they tell me stays with me.</p></div>
+<div><h3>Deals without full information</h3><p>Minimum balances, exit rights, credit lines, three-party settlement. A model can draft the terms. A person decides what to give up and when to leave.</p></div>
+<div><h3>Regulated work done with AI</h3><p>I run my own work on AI agents every day, so I know where they help, where they fail, and what has to be checked.</p></div></div></section>
+<section id="ai"><h2>AI does the work. A person carries the decision.</h2>
+<table><thead><tr><th>In regulated finance</th><th>The model</th><th>The person</th></tr></thead><tbody>
+<tr><th scope="row">Risk management</th><td data-l="The model">Scores every payment and learns from each loss.</td><td data-l="The person">Sets the limits, and can explain a refusal.</td></tr>
+<tr><th scope="row">Compliance monitoring</th><td data-l="The model">Reads every transaction and drafts the case.</td><td data-l="The person">Decides what is reported.</td></tr>
+<tr><th scope="row">Triage</th><td data-l="The model">Sorts alerts, disputes and escalations in minutes.</td><td data-l="The person">Takes the few that need judgement.</td></tr>
+<tr><th scope="row">Product development</th><td data-l="The model">Drafts, tests and documents each change.</td><td data-l="The person">Approves the launch.</td></tr>
+<tr><th scope="row">Agent payments</th><td data-l="The model">Finds, buys and pays on a customer’s behalf.</td><td data-l="The person">Sets the mandate and answers for it.</td></tr></tbody></table></section>
+<section class="ask"><h2>Five questions I would expect a regulator to ask about your AI</h2><ul>
+<li><h3>Who decided?</h3><p>Have a named owner for every regulated decision that AI touches.</p></li>
+<li><h3>Can you explain this decision to this customer?</h3><p>Be able to pull any case from last quarter and show what went in, what came out and who acted.</p></li>
+<li><h3>What if your model provider fails?</h3><p>Know your alternative, how long the switch takes and when you last rehearsed it.</p></li>
+<li><h3>How do you know it still works?</h3><p>Sample decisions regularly, and keep a record of the mistakes you caught.</p></li>
+<li><h3>Where does the data go?</h3><p>Map what each system sees, where it is processed and who can read it.</p></li></ul></section>
+<section class="end"><div id="record"><h2>Record</h2><dl>
+<dt>2023 to now</dt><dd><strong>Transak.</strong> Vice President, Managing Director in Austria, board member in Switzerland.</dd>
+<dt>2021 to 2023</dt><dd><strong>KuCoin.</strong> Director of Payments.</dd>
+<dt>2019 to 2021</dt><dd><strong>Costway.</strong> Director of Business Development, running international expansion from China.</dd>
+<dt>2018 to 2019</dt><dd>Blockchain work in Shanghai. Crypto user since 2017.</dd>
+<dt>Credentials</dt><dd>Executive MBA. Certified in anti-money laundering (CAMS), payments (CPP), payments fraud (CPFPP) and card security (PCIP).</dd></dl></div>
+<div id="contact"><h2>Write to me</h2><p>If you are building AI for risk or compliance, payments for AI agents, or a licensed financial business, I would like to hear about it.</p><a class="mail" href="mailto:max@vonhulewicz.com">max@vonhulewicz.com</a><br><a class="lk" href="https://www.linkedin.com/in/vonhulewicz/">LinkedIn</a></div></section>
+</main><footer>© 2026 Max von Hulewicz. Views are my own and do not represent any company I work for.</footer>
+<script>{
+const $=i=>document.getElementById(i),cv=$('rails'),c=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,PEN='#2136a8',N=24;
+const names=['Cards','Bank transfers','Stablecoins','AI agents'];
+const cases=[['€48,200 to a new supplier','First payment to this account, sent at 03:12.',0,8],['$12,000 spent by an AI agent','Inside its limit, but the shop opened yesterday.',1,20],['£950 to a regular payee','The name now resembles one on a sanctions list.',0,3],['€7,300 in stablecoins','New phone and new country, same customer.',0,14]];
+let W=0,H=0,k=0,cleared=0,mine=0,last=0,seen=true,held={i:8,x:0,s:'held'},ps=[];
+const gate=()=>W*.6,sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*t*(t*(t*6-15)+10)};
+const y=(x,i)=>{const g=Math.floor(i/6),l=34+(H-56)*(g/4)+(i%6)*((H-56)/4*.105),m=H/2+(i-11.5)*Math.min(4,H/70),r=24+(H-48)*i/(N-1),a=W*.24,b=gate(),e=W*.98;
+ return x<b?l+(m-l)*sm((x-a)/(b-a)):m+(r-m)*sm((x-b)/(e-b))};
+const seg=(i,x,len,w,col)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();for(let q=0;q<=6;q++){const u=x-len+len*q/6;q?c.lineTo(u,y(u,i)):c.moveTo(u,y(u,i))}c.stroke()};
+const draw=()=>{c.clearRect(0,0,W,H);c.lineCap='butt';
+ for(let i=0;i<N;i++){c.strokeStyle='#b4b7be';c.lineWidth=1;c.beginPath();for(let x=0;x<=W+8;x+=8)x?c.lineTo(x,y(x,i)):c.moveTo(x,y(x,i));c.stroke()}
+ for(const p of ps)seg(p.i,p.x,p.len,2.4,'#121316');
+ const G=gate(),f=W<600?13:15;c.fillStyle=PEN;c.fillRect(G-1.5,H/2-N*2-26,3,innerWidth>760?H:N*4+52);
+ c.font=`600 ${f}px "Hanken Grotesk",Arial`;c.textAlign='center';c.fillText('A named person',G,H/2-N*2-36);
+ c.textAlign='left';c.fillStyle='#121316';const gx=Math.max(20,W*.05);names.forEach((n,g)=>c.fillText(n,gx,34+(H-56)*(g/4)-9));
+ if(held.s!='gone'){seg(held.i,held.x,30,5,PEN);if(held.s=='held'){c.fillStyle='#fff';c.strokeStyle=PEN;c.lineWidth=3;c.beginPath();c.arc(held.x,y(held.x,held.i),8,0,7);c.fill();c.stroke()}}};
+const size=()=>{const r=devicePixelRatio||1,o=W;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;c.setTransform(r,0,0,r,0,0);
+ if(!ps.length)ps=Array.from({length:Math.round(W/16)+20},()=>({i:Math.random()*N|0,x:Math.random()*W,v:.07+Math.random()*.12,len:10+Math.random()*16}));else if(o)ps.forEach(p=>p.x*=W/o);
+ if(held.s=='held')held.x=gate();draw()};
+const tick=t=>{const dt=Math.min(50,t-last)/1000;last=t;if(seen){const G=gate();
+ for(const p of ps){const a=p.x;p.x+=p.v*W*dt;if(a<G&&p.x>=G)cleared++;if(p.x>W+30){p.x=-Math.random()*60;p.i=Math.random()*N|0}}
+ if(held.s=='go'){held.x+=W*.22*dt;if(held.x>W+40)held.s='gone'}if(held.s=='back'){held.x-=W*.3*dt;if(held.x<-10)held.s='gone'}
+ if(held.s=='come'){held.x=Math.min(G,held.x+W*.45*dt);if(held.x>=G)held.s='held'}
+ $('n').textContent=cleared.toLocaleString('en-GB');draw()}requestAnimationFrame(tick)};
+const show=()=>{const q=cases[k];$('k').textContent='Held for a person';$('t').textContent=q[0];$('w').textContent=q[1]+' The model suggests '+(q[2]?'releasing':'refusing')+' it.';$('yes').hidden=$('no').hidden=false;$('next').hidden=true};
+const act=ok=>{const q=cases[k],agree=ok==!!q[2],tm=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});mine++;$('d').textContent=mine;held.s=still?'gone':ok?'go':'back';
+ $('k').textContent=(ok?'Released':'Refused')+' by you at '+tm;$('w').textContent=agree?'You agreed with the model. It is still your decision, and your name is on it.':'You overruled the model. If anyone asks why, they will ask you.';
+ $('yes').hidden=$('no').hidden=true;$('next').hidden=false;$('next').focus({preventScroll:true});if(still)draw()};
+$('yes').onclick=()=>act(true);$('no').onclick=()=>act(false);
+$('next').onclick=()=>{k=(k+1)%cases.length;held={i:cases[k][3],x:still?gate():0,s:still?'held':'come'};show();$('yes').focus({preventScroll:true});if(still)draw()};
+const ro=new ResizeObserver(size);ro.observe(cv);const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(cv);size();document.fonts?.ready.then(draw);
+if(!still)requestAnimationFrame(t=>{last=t;tick(t)});
+}</script></body></html>
