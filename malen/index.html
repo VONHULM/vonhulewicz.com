@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Malschule</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#ffd23f;color:#25213b;font:600 20px/1.4 "Arial Rounded MT Bold",Arial,sans-serif}
+form{width:100%;max-width:380px;display:grid;gap:14px;text-align:center}
+h1{margin:0;font-size:40px}
+input,button{font:inherit;min-height:60px;border-radius:20px;border:3px solid #25213b;padding:0 18px;width:100%}
+input{background:#fff;color:inherit}
+button{background:#12805c;color:#fff;cursor:pointer}
+p{margin:0;min-height:1.4em}
+</style></head><body>
+<form id="f" hidden><h1>Malschule</h1><label for="pw">Passwort</label>
+<input id="pw" type="password" autocomplete="current-password" required>
+<button>Öffnen</button><p id="msg" role="alert"></p></form>
+<script type="module">
+const $=i=>document.getElementById(i),KEY='malschule-key';
+const store={get(){try{return localStorage.getItem(KEY)}catch{return null}},set(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch{}}};
+const b64=u=>btoa(String.fromCharCode(...u)),un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const S=crypto.subtle;
+// app.bin = salt(16) iv(16) hmac(32) ciphertext
+const load=async()=>{const r=await fetch('app.bin');if(!r.ok)throw Error('load');const a=new Uint8Array(await r.arrayBuffer());
+  return{salt:a.slice(0,16),iv:a.slice(16,32),mac:a.slice(32,64),ct:a.slice(64)}};
+const derive=async(pw,salt)=>new Uint8Array(await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},
+  await S.importKey('raw',new TextEncoder().encode(pw.normalize('NFC')),'PBKDF2',false,['deriveBits']),512));
+const open=async(k,d)=>{
+  const m=await S.importKey('raw',k.slice(32),{name:'HMAC',hash:'SHA-256'},false,['verify']);
+  if(!await S.verify('HMAC',m,d.mac,await new Blob([d.salt,d.iv,d.ct]).arrayBuffer()))return null;
+  const e=await S.importKey('raw',k.slice(0,32),'AES-CBC',false,['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await S.decrypt({name:'AES-CBC',iv:d.iv},e,d.ct)))};
+const start=app=>{
+  const urls={};for(const[n,v]of Object.entries(app.audio))urls[n]=URL.createObjectURL(new Blob([un64(v)],{type:'audio/mpeg'}));
+  const html=app.html.replace('</head>',()=>`<meta name="robots" content="noindex"><script>window.AUDIO=${JSON.stringify(urls)}<\/script></head>`);
+  document.open();document.write(html);document.close()};
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+let data;
+try{data=await load();const k=store.get();const app=k&&await open(un64(k),data);
+  if(app)start(app);else{store.set(null);$('f').hidden=false}
+}catch{$('f').hidden=false;$('msg').textContent='Das hat nicht geklappt. Bitte neu laden.'}
+$('f')?.addEventListener('submit',async e=>{e.preventDefault();$('msg').textContent='Einen Moment …';
+  try{data??=await load();const k=await derive($('pw').value,data.salt),app=await open(k,data);
+    if(app){store.set(b64(k));start(app)}else{$('msg').textContent='Falsches Passwort.';$('pw').select()}
+  }catch{$('msg').textContent='Das hat nicht geklappt. Bitte neu laden.'}});
+</script></body></html>
