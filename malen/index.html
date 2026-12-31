@@ -33,7 +33,7 @@ const open=async(k,d)=>{
   const e=await S.importKey('raw',k.slice(0,32),'AES-CBC',false,['decrypt']);
   return JSON.parse(new TextDecoder().decode(await S.decrypt({name:'AES-CBC',iv:d.iv},e,d.ct)))};
 const start=app=>{
-  const urls={};for(const[n,v]of Object.entries(app.audio))urls[n]=URL.createObjectURL(new Blob([un64(v)],{type:'audio/mpeg'}));
+  const urls={};for(const[n,v]of Object.entries(app.audio))urls[n]=URL.createObjectURL(new Blob([un64(v)],{type:app.type||'audio/mpeg'}));
   // Google Fonts is blocked in some countries and would leave the page blank
   const html=app.html.replace(/<link[^>]*fonts\.googleapis[^>]*>/g,'').replace('</head>',()=>`<meta name="robots" content="noindex"><script>window.AUDIO=${JSON.stringify(urls)}<\/script></head>`);
   document.open();document.write(html);document.close()};
